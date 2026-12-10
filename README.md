@@ -2,7 +2,7 @@
 
 When a Solana pool prints a large cbBTC price gap, did another exchange see it during the same hour? This notebook compares three cbBTC/USDC pools with a time-matched global BTC/USDC reference for market-data researchers and wallet analytics teams.
 
-[Open the interactive report](https://cloudtrain16.github.io/solana-btc-basis/) · [Watch the demo](https://cloudtrain16.github.io/solana-btc-basis/media/demo.mp4) · [Download the derived snapshot](./snapshot.json)
+[Open the interactive report](https://cloudtrain16.github.io/solana-btc-basis/) · [Watch the 36-second demo on X](https://x.com/xiaonei2012/status/2131096892335669734) · [Direct video](https://cloudtrain16.github.io/solana-btc-basis/media/demo.mp4) · [Download the derived snapshot](./snapshot.json)
 
 ## What the first week showed
 
