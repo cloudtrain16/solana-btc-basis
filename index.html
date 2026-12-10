@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#172e24" />
+    <title>Solana BTC Basis · Market data notebook</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <strong>Solana BTC Basis</strong
+        ><a href="https://github.com/cloudtrain16/solana-btc-basis"
+          >Source &amp; reproduction ↗</a
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">MARKET DATA NOTEBOOK / SOLANA</p>
+          <h1>Did another DEX see<br />the same BTC gap?</h1>
+          <p class="lede">
+            Compare hourly cbBTC/USDC closes on Orca, Meteora and ZeroFi with
+            Bitcoin’s global price. A second venue helps put a single pool’s
+            price print in context.
+          </p>
+        </div>
+        <div class="window">
+          <span class="eyebrow">OBSERVATION WINDOW</span
+          ><strong id="window">Loading…</strong
+          ><small>Completed UTC hours · hourly closes</small>
+        </div>
+      </section>
+      <div class="controls">
+        <div>
+          <label for="threshold">Price gap threshold</label>
+          <select id="threshold">
+            <option value="10">10 bp · 0.10%</option>
+            <option value="25" selected>25 bp · 0.25%</option>
+            <option value="50">50 bp · 0.50%</option>
+            <option value="100">100 bp · 1.00%</option>
+          </select>
+        </div>
+        <span id="asof"></span>
+      </div>
+      <section class="cards" aria-label="Hourly results" aria-live="polite">
+        <div class="card hero">
+          <span>Corroborated</span><b id="corroborated">—</b
+          ><small>Two DEXs crossed on the same side</small>
+        </div>
+        <div class="card">
+          <span>Unconfirmed</span><b id="unconfirmed">—</b
+          ><small>A crossing without a second DEX on that side</small>
+        </div>
+        <div class="card">
+          <span>Inside the band</span><b id="inside">—</b
+          ><small>All observed DEXs stayed inside</small>
+        </div>
+        <div class="card">
+          <span>Insufficient data</span><b id="insufficient">—</b
+          ><small>Fewer than two DEXs or a missing reference</small>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panelhead">
+          <div>
+            <p class="eyebrow">CLOSES / BASIS POINTS</p>
+            <h2>Distance from global BTC</h2>
+          </div>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div
+          id="chart"
+          role="img"
+          aria-label="Hourly pool closing prices in basis points relative to the global Bitcoin price"
+        ></div>
+        <p id="finding" class="finding"></p>
+        <p id="outlier"></p>
+        <p class="source">
+          Data provided by
+          <a href="https://www.coingecko.com/en/api">CoinGecko API</a> and
+          <a href="https://www.geckoterminal.com/solana/pools"
+            >GeckoTerminal by CoinGecko</a
+          >.
+        </p>
+      </section>
+      <section class="panel evidence" id="hours">
+        <div class="panelhead">
+          <div>
+            <p class="eyebrow">HOURLY EVIDENCE</p>
+            <h2>Inspect the closes</h2>
+          </div>
+          <label
+            >Show
+            <select id="filter">
+              <option value="flagged">Threshold crossings</option>
+              <option value="all">All hours</option>
+            </select></label
+          >
+        </div>
+        <div class="tablebox">
+          <table>
+            <thead>
+              <tr>
+                <th>Hour ending (UTC)</th>
+                <th>Orca</th>
+                <th>Meteora</th>
+                <th>ZeroFi</th>
+                <th>Outcome</th>
+              </tr>
+            </thead>
+            <tbody id="evidence"></tbody>
+          </table>
+        </div>
+        <p class="source">
+          Values are basis points. A dash means no comparable trade close.
+          <a href="snapshot.json">Download the derived snapshot</a>.
+        </p>
+      </section>
+      <section class="notes">
+        <h2>How to read this</h2>
+        <div>
+          <p>
+            The reference is CoinGecko’s BTC/USD divided by USDC/USD. Both
+            observations must be at or before the hour close and at most five
+            minutes old. Only nonempty candles from the fixed Solana mint pair
+            count. Missing prices stay missing.
+          </p>
+          <p>
+            These are three pool closes. The final trades can occur at different
+            times in the hour. A shared move can reflect common market timing.
+            The data cannot establish an executable spread, bridge solvency, or
+            the cause of a price change.
+          </p>
+          <p>
+            Pool records: <span id="poollinks"></span>.
+            <a href="https://github.com/cloudtrain16/solana-btc-basis#method"
+              >Calculation and refresh instructions ↗</a
+            >
+          </p>
+        </div>
+      </section>
+      <div role="alert" id="error"></div>
+    </main>
+    <script src="report.js"></script>
+  </body>
+</html>
