@@ -203,7 +203,9 @@ async function load() {
     const entry = document.createElement("span"),
       swatch = document.createElement("i");
     swatch.style.backgroundColor = colors[name];
-    entry.append(swatch, name);
+    const observed = rows.filter((row) => row.basis[name] !== undefined).length;
+    entry.append(swatch, name + " " + observed + "/" + rows.length + "h");
+    entry.title = "Hours with a trade close and valid global reference";
     el("legend").append(entry);
     const link = document.createElement("a");
     link.textContent = name;
