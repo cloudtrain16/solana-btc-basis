@@ -124,25 +124,17 @@ function render() {
     el(name).textContent = value;
   const flagged = counts.corroborated + counts.unconfirmed,
     comparable = rows.length - counts.insufficient;
-  el("finding").textContent = flagged
-    ? "Of " +
-      flagged +
-      " comparable hours with a close at least " +
-      threshold +
-      " bp from the reference, " +
-      counts.corroborated +
-      " had a second DEX on the same side (" +
-      Math.round((100 * counts.corroborated) / flagged) +
-      "%). " +
-      comparable +
-      " of " +
-      rows.length +
-      " hours had enough data to compare."
-    : "Across " +
-      comparable +
-      " comparable hours, no close reached the " +
-      threshold +
-      " bp threshold.";
+  if (flagged) {
+    const share = Math.round((100 * counts.corroborated) / flagged);
+    const duration = flagged === 1 ? "hour" : "hours";
+    el("finding").textContent =
+      `A pool closed at least ${threshold} bp from the reference in ${flagged} ${duration}. ` +
+      `A second DEX crossed on the same side in ${counts.corroborated} of ${flagged} (${share}%). ` +
+      `${comparable} of ${rows.length} hours had enough data to compare.`;
+  } else {
+    el("finding").textContent =
+      `Across ${comparable} comparable hours, no close reached the ${threshold} bp threshold.`;
+  }
   draw(rows, threshold);
   const table = el("evidence");
   table.replaceChildren();
